@@ -1,0 +1,199 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --primary-emerald: #065f46;     /* Deep Emerald Green */
+    --primary-light: #0f766e;       /* Teal-Green blend */
+    --accent-amber: #f59e0b;        /* Warm Sunset Amber */
+    --accent-bg-amber: #fffbeb;     /* Light amber alert bg */
+    --neutral-dark: #0f172a;        /* Charcoal text */
+    --neutral-muted: #64748b;       /* Slate sub-text */
+    --bg-main: #f8fafc;             /* Clean grey-white background */
+    --bg-card: #ffffff;             /* Pure white for containers */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--neutral-dark);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   2. REUSABLE COMPONENTS & UTILITIES
+   ========================================================================== */
+.btn-primary {
+    background-color: var(--primary-emerald);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-light);
+    box-shadow: var(--shadow-md);
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.input-field:focus {
+    outline: 2px solid var(--primary-emerald);
+    border-color: transparent;
+}
+
+/* ==========================================================================
+   3. RESPONSIVE MODULE GRID & INTERACTIVE CARDS
+   ========================================================================== */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.module-card {
+    background-color: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+/* Card interactions on hover */
+.module-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-emerald);
+    box-shadow: var(--shadow-lg);
+}
+
+.module-card .icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    transition: transform 0.2s ease;
+}
+
+.module-card:hover .icon {
+    transform: scale(1.15);
+}
+
+.module-card h4 {
+    font-size: 1.15rem;
+    color: var(--neutral-dark);
+    margin-bottom: 6px;
+}
+
+.module-card:hover h4 {
+    color: var(--primary-emerald);
+}
+
+.module-card p {
+    font-size: 0.875rem;
+    color: var(--neutral-muted);
+}
+
+/* ==========================================================================
+   4. AI VOICE ASSISTANT INTERFACE
+   ========================================================================== */
+.ai-widget {
+    background-color: var(--bg-card);
+    border-top: 5px solid var(--primary-emerald);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+}
+
+.ai-display-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    min-height: 110px;
+    font-size: 0.9rem;
+    margin: 16px 0;
+}
+
+.voice-btn-active {
+    background-color: #ef4444 !important; /* Pulse Red when listening */
+    animation: mic-pulse 1.5s infinite;
+}
+
+/* ==========================================================================
+   5. AUTHENTICATION POPUP/MODAL OVERLAY
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(15, 23, 42, 0.6); /* Translucent dark backdrop */
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-w: 420px;
+    border-radius: var(--radius-lg);
+    border-top: 8px solid var(--primary-emerald);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    padding: 32px;
+    animation: slide-up 0.2s ease-out;
+}
+
+/* ==========================================================================
+   6. ANIMATIONS
+   ========================================================================== */
+@keyframes slide-up {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes mic-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}

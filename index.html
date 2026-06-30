@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana Village Information Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+        }
+        .smooth-transition {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <nav class="bg-emerald-800 text-white py-4 px-6 shadow-md flex justify-between items-center">
+        <h1 id="nav-title" class="text-xl font-bold tracking-wide flex items-center gap-2">
+            ⛰️ Telangana Village Information Portal
+        </h1>
+        <div class="flex gap-4 items-center">
+            <select id="lang-switcher" class="bg-emerald-700 text-white font-medium border border-emerald-600 rounded px-3 py-1 focus:outline-none cursor-pointer">
+                <option value="en">English</option>
+                <option value="te">తెలుగు</option>
+            </select>
+            <button id="auth-btn" onclick="toggleAuthModal()" class="bg-white text-emerald-950 font-bold px-4 py-1.5 rounded text-sm smooth-transition hover:bg-emerald-50">
+                Sign In
+            </button>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 text-white text-center py-16 px-4">
+        <h2 id="hero-title" class="text-3xl md:text-5xl font-extrabold mb-4 max-w-4xl mx-auto leading-tight">
+            Telangana Village Information Portal
+        </h2>
+        <p id="hero-subtitle" class="text-lg text-emerald-100 max-w-2xl mx-auto mb-8">
+            Empowering Rural Communities Through Digital Governance
+        </p>
+        <div class="max-w-xl mx-auto relative shadow-lg rounded-xl overflow-hidden">
+            <input id="search-bar" type="text" placeholder="Search for schemes, services, land records..." class="w-full pl-6 pr-12 py-4 text-slate-900 focus:outline-none text-base bg-white" />
+            <span class="absolute right-4 top-4 text-xl cursor-pointer">🔍</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <section class="lg:col-span-2">
+            <h3 id="grid-header" class="text-2xl font-bold text-emerald-900 mb-6 border-b pb-2 border-emerald-200">
+                Village Services Grid
+            </h3>
+            <div id="modules-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                </div>
+        </section>
+
+        <aside class="space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-xl border-t-4 border-emerald-600 max-w-md mx-auto">
+                <h3 id="ai-header" class="text-xl font-bold text-emerald-800 flex items-center gap-2">
+                    **🎙️ AI Grama Voice Assistant**
+                </h3>
+                <p id="ai-desc" class="text-xs text-gray-500 my-2">Ask questions dynamically about Rythu Bharosa, MeeSeva systems, or local crops.</p>
+                
+                <div class="bg-gray-50 p-4 rounded-xl min-h-[100px] my-4 border text-sm text-gray-700 space-y-2">
+                    <p id="user-transcript" class="hidden"><strong>You:</strong> <span class="text-slate-600 italic">...</span></p>
+                    <p id="ai-reply"><strong>System AI:</strong> Welcome to the Telangana Village Info Desk. Click talk to ask a query.</p>
+                </div>
+
+                <button id="voice-btn" onclick="startVoiceRecognition()" class="w-full py-3 px-4 rounded-xl font-semibold bg-emerald-600 text-white hover:bg-emerald-700 smooth-transition shadow-md">
+                    Tap to Speak
+                </button>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 shadow-sm">
+                <h4 class="font-bold text-amber-900 flex items-center gap-1.5 mb-2">
+                    🔔 Announcements
+                </h4>
+                <ul class="text-xs space-y-3 text-amber-950">
+                    <li>• Rythu Bharosa verification validation camps open at Gram Panchayat office this Friday.</li>
+                    <li>• Subsidized fertilizer distribution schedules updated inside the Agriculture ledger.</li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden justify-center items-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border-t-8 border-emerald-700">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-header" class="text-2xl font-bold text-emerald-900">Portal Sign In</h3>
+                    <button onclick="toggleAuthModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold cursor-pointer">×</button>
+                </div>
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                    <div id="name-field" class="hidden">
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Full Name</label>
+                        <input type="text" id="auth-name" class="w-full border px-3 py-2 rounded-lg focus:outline-emerald-600" placeholder="Muralidhar Rao" />
+                    </div>
+                    <div>
+                        <label id="input-label" class="block text-xs font-bold text-gray-600 uppercase mb-1">Email or Mobile Number</label>
+                        <input type="text" id="auth-identifier" required class="w-full border px-3 py-2 rounded-lg focus:outline-emerald-600" placeholder="user@email.com or 9848012345" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Password</label>
+                        <input type="password" id="auth-pass" dishonesty required class="w-full border px-3 py-2 rounded-lg focus:outline-emerald-600" placeholder="••••••••" />
+                    </div>
+                    <button type="submit" id="submit-auth-btn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg transition shadow-md">
+                        Sign In
+                    </button>
+                </form>
+                <p class="text-center text-xs text-gray-500 mt-4">
+                    <span id="switch-text">New to this portal?</span> 
+                    <button onclick="toggleAuthMode()" id="switch-mode-btn" class="text-emerald-700 font-bold hover:underline cursor-pointer">Register Mobile/Email</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-emerald-950 text-emerald-200 text-center py-6 mt-12 text-sm border-t border-emerald-900">
+        <p>© 2026 Telangana State Rural Digital Initiative. Built using Modern Clean UX standards.</p>
+    </footer>
+
+    <script>
+        // App State State Variable Data Context Map
+        let systemLanguage = 'en';
+        let isUserAuthenticated = false;
+        let isSignUpMode = false;
+
+        const localizationData = {
+            en: {
+                title: "⛰️ Telangana Village Information Portal",
+                heroTitle: "Telangana Village Information Portal",
+                subtitle: "Empowering Rural Communities Through Digital Governance",
+                search: "Search for schemes, services, land records...",
+                gridHeader: "Village Services Grid",
+                aiHeader: "🎙️ AI Grama Voice Assistant",
+                aiDesc: "Ask questions dynamically about Rythu Bharosa, MeeSeva systems, or local crops.",
+                speakBtn: "Tap to Speak",
+                listening: "Listening actively...",
+                modules: [
+                    { title: "Government Schemes", icon: "🏛️", desc: "Central & State Beneficiary Portals" },
+                    { title: "Dharani Land Services", icon: "📜", desc: "Mutation tracking, passbooks & survey logs" },
+                    { title: "Agriculture Center", icon: "🌾", desc: "Rythu Bharosa updates & market listings" },
+                    { title: "Local Jobs Desk", icon: "💼", desc: "MGNREGS timelines and local job configurations" },
+                    { title: "Business Directory", icon: "🏪", desc: "Local micro-retail & essential service catalogs" },
+                    { title: "Health & PHC Link", icon: "🏥", desc: "Aarogyasri analytics & local emergency dispatch lines" },
+                    { title: "MeeSeva Services", icon: "💳", desc: "Income, Caste, and Identity documentation routing" }
+                ]
+            },
+            te: {
+                title: "⛰️ తెలంగాణ గ్రామ సమాచార పోర్టల్",
+                heroTitle: "తెలంగాణ గ్రామ సమాచార పోర్టల్",
+                subtitle: "డిజిటల్ గవర్నెన్స్ ద్వారా గ్రామీణ సమాజాల సాధికారత",
+                search: "పథకాలు, సేవలు, భూమి రికార్డుల కోసం వెతకండి...",
+                gridHeader: "గ్రామ సేవల విభాగం",
+                aiHeader: "🎙️ AI గ్రామ వాయిస్ అసిస్టెంట్",
+                aiDesc: "రైతు భరోసా, మీసేవ పత్రాలు, పంటల వివరాల గురించి అడగండి.",
+                speakBtn: "మాట్లాడటానికి నొక్కండి",
+                listening: "వింటున్నాము...",
+                modules: [
+                    { title: "ప్రభుత్వ పథకాలు", icon: "🏛️", desc: "కేంద్ర మరియు రాష్ట్ర ప్రభుత్వ సంక్షేమ పథకాలు" },
+                    { title: "ధరణి భూమి సేవలు", icon: "📜", desc: "మ్యుటేషన్, పాస్‌బుక్ రికార్డులు & భూమి సర్వే" },
+                    { title: "వ్యవసాయ కేంద్రం", icon: "🌾", desc: "రైతు భరోసా మరియు మార్కెట్ ధరల సమాచారం" },
+                    { title: "ఉపాధి సమాచారం", icon: "💼", desc: "ఉపాధి హామీ పథకం మరియు స్థానిక ఉద్యోగాలు" },
+                    { title: "స్థానిక వ్యాపారాలు", icon: "🏪", desc: "గ్రామ పరిధిలోని వ్యాపారాల సమాచార డైరెక్టరీ" },
+                    { title: "ఆరోగ్య కేంద్రం", icon: "🏥", desc: "ఆరోగ్యశ్రీ చికిత్సలు & ప్రాథమిక ఆరోగ్య కేంద్రాలు" },
+                    { title: "మీసేవ ధృవీకరణ పత్రాలు", icon: "💳", desc: "కులం, ఆదాయం మరియు నివాస ధృవీకరణ పత్రాలు" }
+                ]
+            }
+        };
+
+        // Render Portal Layout Interface Matrix
+        function renderInterface() {
+            const currentData = localizationData[systemLanguage];
+            document.getElementById('nav-title').innerText = currentData.title;
+            document.getElementById('hero-title').innerText = currentData.heroTitle;
+            document.getElementById('hero-subtitle').innerText = currentData.subtitle;
+            document.getElementById('search-bar').placeholder = currentData.search;
+            document.getElementById('grid-header').innerText = currentData.gridHeader;
+            document.getElementById('ai-header').innerText = currentData.aiHeader;
+            document.getElementById('ai-desc').innerText = currentData.aiDesc;
+            document.getElementById('voice-btn').innerText = currentData.speakBtn;
+
+            const gridContainer = document.getElementById('modules-container');
+            gridContainer.innerHTML = '';
+            
+            currentData.modules.forEach(mod => {
+                gridContainer.innerHTML += `
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-500 smooth-transition cursor-pointer group">
+                        <div class="text-3xl mb-3 group-hover:scale-110 smooth-transition duration-200">${mod.icon}</div>
+                        <h4 class="text-lg font-bold text-slate-900 group-hover:text-emerald-700 smooth-transition">${mod.title}</h4>
+                        <p class="text-sm text-gray-500 mt-1">${mod.desc}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Language Selection Handler Event Hook
+        document.getElementById('lang-switcher').addEventListener('change', (e) => {
+            systemLanguage = e.target.value;
+            renderInterface();
+        });
+
+        // Authentication Modal Visual Controls Toggle
+        function toggleAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            if(isUserAuthenticated) {
+                // Handle Log out Routine Action directly if signed in
+                isUserAuthenticated = false;
+                document.getElementById('auth-btn').innerText = "Sign In";
+                alert("You have signed out securely from your Village profile desk.");
+            } else {
+                modal.classList.toggle('hidden');
+                modal.classList.toggle('flex');
+            }
+        }
+
+        function toggleAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            document.getElementById('name-field').classList.toggle('hidden', !isSignUpMode);
+            document.getElementById('modal-header').innerText = isSignUpMode ? "Create Account" : "Portal Sign In";
+            document.getElementById('submit-auth-btn').innerText = isSignUpMode ? "Register Now" : "Sign In";
+            document.getElementById('switch-text').innerText = isSignUpMode ? "Already registered?" : "New to this portal?";
+            document.getElementById('switch-mode-btn').innerText = isSignUpMode ? "Sign In Instead" : "Register Mobile/Email";
+        }
+
+        function handleAuthSubmit(event) {
+            event.preventDefault();
+            isUserAuthenticated = true;
+            document.getElementById('auth-btn').innerText = "Sign Out (Active)";
+            toggleAuthModal();
+            alert("Secure Access Validation: Granted successfully.");
+        }
+
+        // Web Speech API Integration Logic Module
+        function startVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Speech recognition is not natively supported in your browser context. Please test within Chrome/Edge.");
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = systemLanguage === 'te' ? 'te-IN' : 'en-IN';
+            
+            const voiceBtn = document.getElementById('voice-btn');
+            const transcriptLine = document.getElementById('user-transcript');
+            const aiReplyLine = document.getElementById('ai-reply');
+
+            voiceBtn.innerText = localizationData[systemLanguage].listening;
+            voiceBtn.classList.add('bg-red-500');
+
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                const speechResult = event.results[0][0].transcript;
+                transcriptLine.innerHTML = `<strong>You:</strong> ${speechResult}`;
+                transcriptLine.classList.remove('hidden');
+
+                // Core Logic Routing Mapping Algorithm
+                let query = speechResult.toLowerCase();
+                let outputResponse = "";
+
+                if (systemLanguage === 'te') {
+                    if (query.includes('పథకం') || query.includes('భరోసా')) {
+                        outputResponse = "రైతు భరోసా పథకం కింద అర్హులైన రైతులకు ప్రతి సంవత్సరం ₹16,000 లభిస్తాయి.";
+                    } else if (query.includes('ధరణి')) {
+                        outputResponse = "ధరణి పోర్టల్ ద్వారా భూమి పరస్పర మార్పిడి రిజిస్ట్రేషన్ పనులను వేగంగా చేసుకోవచ్చు.";
+                    } else {
+                        outputResponse = "నమస్కారం, మీ ప్రశ్నకు సరియైన సమాచార మార్గం విశ్లేషించబడుతున్నది.";
+                    }
+                } else {
+                    if (query.includes('scheme') || query.includes('bharosa')) {
+                        outputResponse = "Rythu Bharosa provides critical financial inputs amounting to ₹16,000/Yr to regional verified farming structures.";
+                    } else if (query.includes('land') || query.includes('dharani')) {
+                        outputResponse = "The online Dharani asset framework manages instant registration, transaction logging and title documentation.";
+                    } else {
+                        outputResponse = "Processing Request. Ask me about Rythu Bharosa investments or Dharani configurations.";
+                    }
+                }
+
+                aiReplyLine.innerHTML = `<strong>System AI:</strong> ${outputResponse}`;
+                
+                // Synthesize System Text-To-Speech Response Feedback
+                const synthUtterance = new SpeechSynthesisUtterance(outputResponse);
+                synthUtterance.lang = systemLanguage === 'te' ? 'te-IN' : 'en-US';
+                window.speechSynthesis.speak(synthUtterance);
+            };
+
+            recognition.onerror = function() {
+                alert("Voice synthesis parsing timed out. Please try speaking clearly.");
+                resetVoiceButton();
+            };
+
+            recognition.onend = function() {
+                resetVoiceButton();
+            };
+
+            function resetVoiceButton() {
+                voiceBtn.innerText = localizationData[systemLanguage].speakBtn;
+                voiceBtn.classList.remove('bg-red-500');
+            }
+        }
+
+        // Run Setup Call Sequence On Page Activation Mount
+        renderInterface();
+    </script>
+</body>
+</html>
